@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 4.84, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 25.2,
+      "left": -140.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 25.2,
+      "left": -111.4,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -36, "left": -75, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -134.1, "left": 23.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.1", "bz1:1", "black", [ "h0" ] ],
+    [ "led1:C", "esp:GND.1", "red", [ "v57.6", "h0.4" ] ],
+    [ "led2:C", "esp:GND.1", "green", [ "v57.6", "h67.6" ] ],
+    [ "bz1:2", "esp:27", "black", [ "v0" ] ],
+    [ "led1:A", "esp:25", "red", [ "v9.6", "h119.81" ] ],
+    [ "led2:A", "esp:26", "green", [ "h76.8", "v134.4", "v-115.2" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v9.6", "h-38.4" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "h38.4", "v48" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v9.6", "h76.9", "v182.4" ] ]
+  ],
+  "dependencies": {}
+}
